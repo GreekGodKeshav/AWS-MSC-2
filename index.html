@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Website on Amazon S3</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>Project 11: Amazon S3 Static Website</h1>
+    <p class="subtitle">Hosted directly from an S3 bucket without a backend server</p>
+  </header>
+
+  <main class="content">
+    <section class="card">
+      <h2>Project Overview</h2>
+      <p>
+        This website uses plain HTML, CSS, and JavaScript files stored as objects in Amazon S3.
+        Browser requests are served directly over HTTP from the S3 static website endpoint.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Key Components</h2>
+      <ul>
+        <li><strong>index.html</strong>: Main landing page served by default.</li>
+        <li><strong>style.css</strong>: External stylesheet linked in the document head.</li>
+        <li><strong>error.html</strong>: Custom 404 fallback page for missing paths.</li>
+      </ul>
+      <p>
+        <a class="button-link" href="missing-page.html">Test Custom 404 Page</a>
+      </p>
+    </section>
+
+    <section class="status-box">
+      <h2>Browser Check</h2>
+      <p id="host-info">Checking current host...</p>
+      <button id="check-btn" type="button">Check Timestamp</button>
+      <p id="check-result"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Version 1.0 &bull; Source tracked in GitHub (aws-s3-static-website)</p>
+  </footer>
+
+  <script>
+    const hostInfo = document.getElementById("host-info");
+    const checkBtn = document.getElementById("check-btn");
+    const checkResult = document.getElementById("check-result");
+
+    hostInfo.textContent = "Current host: " + (window.location.hostname || "local file");
+
+    checkBtn.addEventListener("click", function () {
+      const now = new Date().toLocaleTimeString();
+      checkResult.textContent = "JavaScript verified at " + now;
+    });
+  </script>
+</body>
+</html>
